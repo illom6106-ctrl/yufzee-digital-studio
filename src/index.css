@@ -1,0 +1,18 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+body { @apply bg-obs font-sans text-silver antialiased; overflow-x: clip; }
+:focus-visible { outline: 3px solid #48DDF2; outline-offset: 3px; }
+.grad { background: linear-gradient(90deg, #885CFF, #48DDF2 55%, #EC66CA); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.float { animation: float 7s ease-in-out infinite; }
+.orbit { animation: spin 40s linear infinite; transform-origin: 100px 100px; }
+.orbit-r { animation: spin 55s linear infinite reverse; transform-origin: 100px 100px; }
+@keyframes float { 50% { translate: 0 -10px; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+.cursor { position: fixed; top: 0; left: 0; pointer-events: none; z-index: 95; opacity: 0; }
+.cursor span { display: block; width: 26px; height: 26px; margin: -13px; border: 1px solid #48DDF2; border-radius: 50%; transition: transform .2s, background .2s; }
+.cursor[data-on="1"] span { transform: scale(1.8); background: rgba(72,221,242,.12); }
+@media (pointer: coarse) { .cursor { display: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .float, .orbit, .orbit-r { animation: none; } }
