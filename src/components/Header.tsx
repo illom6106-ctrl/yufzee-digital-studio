@@ -25,10 +25,10 @@ export default function Header() {
         <nav aria-label="Main" className={`${wrap} flex h-16 items-center justify-between`}>
           <a href="#top" aria-label="YUFZEE — home"><img src={asset('logo.svg')} alt="YUFZEE" width={140} height={39} className="h-9 w-auto" /></a>
           <ul className="hidden items-center gap-7 text-sm md:flex">{links.map(([l, h]) => <li key={h}><a href={h} className="transition-colors hover:text-cyan">{l}</a></li>)}</ul>
-          <button className="grid h-12 w-12 place-items-center md:hidden" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
+          <button className="grid h-12 w-12 place-items-center md:hidden" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
         </nav>
         <AnimatePresence>
-          {open && <motion.ul initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden bg-navy px-5 pb-4 md:hidden">
+          {open && <motion.ul initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} id="mobile-navigation" className="overflow-hidden bg-navy px-5 pb-4 md:hidden">
             {links.map(([l, h]) => <li key={h}><a href={h} onClick={() => setOpen(false)} className="block border-b border-white/10 py-4 font-display text-xl font-bold text-pearl">{l}</a></li>)}
           </motion.ul>}
         </AnimatePresence>

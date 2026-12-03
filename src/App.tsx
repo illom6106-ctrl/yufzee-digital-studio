@@ -8,9 +8,13 @@ import Portfolio from './components/Portfolio'
 import { Beyond, Experience, Journey, Principles } from './components/Story'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
+import PrivacyPolicy from './components/PrivacyPolicy'
 import { Cursor } from './components/ui'
 
 export default function App() {
+  const path = window.location.pathname.replace(/\/+$/, '')
+  const isPrivacyPolicy = path.endsWith('/privacy-policy')
+  if (isPrivacyPolicy) return <><Cursor /><PrivacyPolicy /></>
   return (
     <>
       <Intro /><Cursor /><Header />
