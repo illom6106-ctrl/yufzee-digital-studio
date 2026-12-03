@@ -33,9 +33,9 @@ export default function Hero() {
       onPointerMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); mx.set((e.clientX - r.left) / r.width - 0.5); my.set((e.clientY - r.top) / r.height - 0.5) }}>
       {dots.map((d, i) => <span key={i} aria-hidden="true" className="absolute rounded-full bg-cyan/50" style={{ left: `${d.l}%`, top: `${d.t}%`, width: d.s, height: d.s }} />)}
       <div className={`${wrap} relative grid items-center gap-8 lg:grid-cols-[1.2fr_1fr]`}>
-        <div>
+        <div className="min-w-0">
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.4, duration: 0.8 }} className="font-mono text-xs tracking-widest text-cyan">{profile.descriptor}</motion.p>
-          <motion.h1 initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.2, delay: 1.4, ease }} className="mt-3 font-display text-[clamp(3.4rem,19vw,10rem)] font-extrabold leading-[0.9] tracking-tight">
+          <motion.h1 initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.2, delay: 1.4, ease }} className="mt-3 min-w-0 font-display text-[clamp(2.25rem,12vw,3.4rem)] sm:text-[clamp(3.4rem,12vw,5.5rem)] lg:text-[clamp(3.4rem,6.5vw,5rem)] font-extrabold leading-[0.9] tracking-tight">
             <span className="grad block">{profile.brand}</span>
             <span className="mt-5 block max-w-xl text-[clamp(1.2rem,3.2vw,2rem)] font-bold leading-tight tracking-normal text-pearl">{profile.headline}</span>
           </motion.h1>
@@ -46,7 +46,7 @@ export default function Hero() {
             <Magnetic><a href="#work" className={`${btn} border border-white/25 text-pearl`}>VIEW MY PROJECTS</a></Magnetic>
           </motion.div>
         </div>
-        <motion.div initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.4, delay: 1.2, ease }} className="relative mx-auto aspect-square w-[min(80vw,460px)]" style={{ perspective: 900 }}>
+        <motion.div initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.4, delay: 1.2, ease }} className="relative mx-auto aspect-square w-full max-w-[460px] min-w-0" style={{ perspective: 900 }}>
           <motion.div aria-hidden="true" style={{ x: gx, y: gy, background: 'conic-gradient(from 90deg,#885CFF,#48DDF2,#EC66CA,#386BFF,#885CFF)' }} className="absolute inset-[12%] rounded-full opacity-35 blur-3xl" />
           <motion.div className="float absolute inset-[6%]" style={{ rotateX: rX, rotateY: rY }}><Crystal /></motion.div>
         </motion.div>

@@ -16,3 +16,6 @@ body { @apply bg-obs font-sans text-silver antialiased; overflow-x: clip; }
 .cursor[data-on="1"] span { transform: scale(1.8); background: rgba(72,221,242,.12); }
 @media (pointer: coarse) { .cursor { display: none; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .float, .orbit, .orbit-r { animation: none; } }
+
+.policy-copy h2 { @apply font-display text-xl font-bold leading-tight text-pearl sm:text-2xl; }
+.policy-copy p { overflow-wrap: anywhere; }

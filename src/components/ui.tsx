@@ -37,7 +37,7 @@ export const Section = ({ id, n, title, sub, children, className = '' }: { id: s
       <span aria-hidden="true" className="pointer-events-none absolute -top-6 right-5 font-display text-[6rem] font-extrabold leading-none text-transparent md:right-8 md:text-[10rem]" style={{ WebkitTextStroke: '1px rgba(157,165,184,.22)' }}>{n}</span>
       <Reveal className="relative mb-10 max-w-3xl md:mb-14">
         <p className="font-mono text-sm text-cyan">{n}</p>
-        <h2 className="mt-2 font-display text-[clamp(1.8rem,6.2vw,3.75rem)] font-extrabold leading-[1.05] text-pearl">{title}</h2>
+        <h2 className="mt-2 font-display break-words text-[clamp(1.8rem,6.2vw,3.75rem)] font-extrabold leading-[1.05] text-pearl">{title}</h2>
         {sub && <p className="mt-4 max-w-xl">{sub}</p>}
       </Reveal>
       {children}

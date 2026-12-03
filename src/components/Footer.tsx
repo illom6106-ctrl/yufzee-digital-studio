@@ -16,6 +16,7 @@ export default function Footer() {
           <div><img src={asset('logo.svg')} alt="YUFZEE" width={140} height={39} loading="lazy" className="h-9 w-auto" /><p className="mt-2 text-sm">Creative Developer</p></div>
           <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
             <li><a className={a} href={`mailto:${social.email}`}>Email</a></li>
+            <li><a className={a} href={`${asset('')}privacy-policy`}>Privacy Policy</a></li>
             <li><a className={a} href={social.github} target="_blank" rel="noopener noreferrer">GitHub</a></li>
             <li><a className={a} href={social.instagram} target="_blank" rel="noopener noreferrer">Instagram</a></li>
           </ul>
